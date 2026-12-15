@@ -291,7 +291,7 @@
   <div class="stat-strip">
     <div class="stat"><div class="stat-val mono">9.40&thinsp;/&thinsp;10.0</div><div class="stat-label">CGPA &middot; 6 semesters</div></div>
     <div class="stat"><div class="stat-val mono">4</div><div class="stat-label">Shipped ML projects</div></div>
-    <div class="stat"><div class="stat-val mono">96.13%</div><div class="stat-label">Best ROC-AUC</div></div>
+    <div class="stat"><div class="stat-val mono">0.93</div><div class="stat-label">Patient-level AUROC</div></div>
     <div class="stat"><div class="stat-val mono">2027</div><div class="stat-label">Expected graduation</div></div>
   </div>
 
@@ -363,21 +363,21 @@
 
     <article class="card">
       <div class="card-top">
-        <div class="card-title">Leukemia Cell Detection</div>
+        <div class="card-title">Leukemia Detection: Patient-Disjoint Evaluation</div>
         <span class="tag">MEDICAL AI</span>
       </div>
       <div class="stack-row">
         <span class="stack-pill">PyTorch</span><span class="stack-pill">ConvNeXt</span><span class="stack-pill">Grad-CAM</span><span class="stack-pill">CNMC-2019</span>
       </div>
       <div class="metric-row">
-        <div class="metric"><span class="metric-num">96.13%</span><span class="metric-lbl">ROC-AUC</span></div>
-        <div class="metric"><span class="metric-num">99%</span><span class="metric-lbl">Recall</span></div>
+        <div class="metric"><span class="metric-num">0.93</span><span class="metric-lbl">Patient AUROC</span></div>
+        <div class="metric"><span class="metric-num">0.86</span><span class="metric-lbl">Cell AUROC (unseen)</span></div>
       </div>
       <ul class="bullets">
-        <li>Trained ConvNeXt Large on the CNMC-2019 dataset for blood-cell leukemia classification.</li>
-        <li>WeightedRandomSampler + class-weighted loss to correct severe class imbalance, with differential learning rates and gradual unfreezing.</li>
-        <li>Grad-CAM explainability highlights malignant regions for clinically interpretable predictions.</li>
-        <li>Outperformed ResNet50 and EfficientNet-B0 on identical pipelines across every metric.</li>
+        <li>Evaluated ConvNeXt models on C-NMC 2019 with patient-disjoint splits, so no patient appears in both training and test (28 unseen test subjects).</li>
+        <li>Patient-level AUROC 0.93 and cell-level AUROC 0.86 (95% CI 0.77–0.92) on unseen subjects, with bootstrap confidence intervals.</li>
+        <li>Identified score shift: normal-cell scores rise on unseen patients, showing why cell-level random splits overstate performance.</li>
+        <li>Released all predictions and analysis code so every reported table can be reproduced.</li>
       </ul>
     </article>
 
