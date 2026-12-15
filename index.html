@@ -383,7 +383,7 @@
 
     <article class="card">
       <div class="card-top">
-        <div class="card-title">Solar Flare Detection</div>
+        <div class="card-title">Solar Flare Prediction (24 h)</div>
         <span class="tag">SPACE AI</span>
       </div>
       <div class="stack-row">
@@ -391,31 +391,32 @@
       </div>
       <div class="metric-row">
         <div class="metric"><span class="metric-num">89.57%</span><span class="metric-lbl">ROC-AUC</span></div>
-        <div class="metric"><span class="metric-num">90.51%</span><span class="metric-lbl">Recall</span></div>
+        <div class="metric"><span class="metric-num">84.6%</span><span class="metric-lbl">F1 (test)</span></div>
       </div>
       <ul class="bullets">
-        <li>Classified solar flares on the official SDOBenchmark test set (886 samples) from NASA satellite imagery.</li>
+        <li>Predicted C-class-or-stronger flares within 24 h on the official SDOBenchmark test set (886 samples) from NASA SDO imagery, fine-tuning ConvNeXt-Large.</li>
         <li>Fused three imaging channels (171&Aring; + 193&Aring; + HMI magnetogram) into a single 3-channel CNN input.</li>
-        <li>Active-Region-based data splits prevent leakage; Youden's J threshold tuning added +2.17% F1, +5.31% recall.</li>
-        <li>Grad-CAM attention aligned with magnetic polarity inversion lines &mdash; consistent with heliophysics research.</li>
+        <li>Active-region-grouped splits prevent leakage; thresholds are chosen on validation only (an audit removed an earlier test-tuned threshold).</li>
+        <li>Beat ResNet50 (0.886) and EfficientNet-B0 (0.828) on AUC; Grad-CAM used to inspect which active-region structures the model attends to.</li>
       </ul>
     </article>
 
     <article class="card">
       <div class="card-top">
-        <div class="card-title">Early Sepsis Detection</div>
+        <div class="card-title">Sepsis Risk Prediction</div>
         <span class="tag">CLINICAL ML</span>
       </div>
       <div class="stack-row">
         <span class="stack-pill">XGBoost</span><span class="stack-pill">SHAP</span><span class="stack-pill">Scikit-learn</span><span class="stack-pill">ICU Data</span>
       </div>
       <div class="metric-row">
-        <div class="metric"><span class="metric-num">0.8891</span><span class="metric-lbl">AUC</span></div>
+        <div class="metric"><span class="metric-num">0.889</span><span class="metric-lbl">Test AUC</span></div>
+        <div class="metric"><span class="metric-num">0.82&ndash;0.87</span><span class="metric-lbl">Cross-hospital AUC</span></div>
       </div>
       <ul class="bullets">
-        <li>Built an XGBoost classifier predicting early sepsis onset from ICU patient vitals.</li>
-        <li>Cleaned and preprocessed raw clinical time-series data; removed leakage features tied to length-of-stay.</li>
-        <li>Handled class imbalance with SMOTE and class weighting.</li>
+        <li>Built an XGBoost sepsis-risk classifier on 40,336 ICU patients (PhysioNet 2019); 65% recall at 41% precision with the threshold chosen on validation.</li>
+        <li>Validated across hospitals (train on one, test on the other) and wrote a leakage-free pipeline that predicts at least 6 h before onset.</li>
+        <li>Handled 12.8:1 class imbalance with class weighting (scale_pos_weight) and an F2-optimised threshold.</li>
         <li>SHAP explainability confirmed top predictive features (temperature, WBC count, creatinine) were clinically meaningful.</li>
       </ul>
     </article>
@@ -429,12 +430,12 @@
         <span class="stack-pill">LangChain</span><span class="stack-pill">ChromaDB</span><span class="stack-pill">Groq</span><span class="stack-pill">Streamlit</span><span class="stack-pill">Tavily</span>
       </div>
       <div class="metric-row">
-        <div class="metric"><span class="metric-num">Live</span><span class="metric-lbl">HF Spaces demo</span></div>
+        <div class="metric"><span class="metric-num">4 + 1</span><span class="metric-lbl">Agents + orchestrator</span></div>
       </div>
       <ul class="bullets">
-        <li>Multi-agent Retrieval-Augmented Generation pipeline with PDF ingestion, semantic chunking, and vector embeddings.</li>
+        <li>Multi-agent Retrieval-Augmented Generation pipeline with PDF ingestion, recursive text chunking, MiniLM embeddings and ChromaDB.</li>
         <li>Conversational memory across turns; a web-search agent (Tavily) working alongside a document-QA agent via LangChain.</li>
-        <li>Shipped a Streamlit front end, deployed publicly on HuggingFace Spaces.</li>
+        <li>Streamlit front end with page-level citations, persistent user memory and per-document delete.</li>
       </ul>
     </article>
 
